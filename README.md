@@ -10,7 +10,7 @@
 - It produces such problems in quantity: correct, deterministic, varied, and built on real research machinery. They take frontier models tens of minutes to solve, and sometimes an agent runs out of its token budget before answering.
 - What it rarely produces is what I originally set out to find: problems that the strongest models get wrong. Those came from an earlier, largely manual phase, and by December the updated version of the model they had defeated was solving most of them.
 - Where wrong answers could still be provoked, the trap had to be designed in, and it came out as a single failure mode.
-- Side result: the machinery that keeps reference answers correct found errors in the source papers. The error register has 77 entries in 22 papers [of N examined]; 43 of the entries are confirmed by an independent calculation.
+- Side result: the machinery that keeps reference answers correct found errors in the source papers. The error register has 77 entries in 22 papers of 40 examined; 43 of the entries are confirmed by an independent calculation.
 - Nearly half of the compute cost went to the orchestrating agent re-reading its own long context.
 
 ## The short version
@@ -58,11 +58,10 @@ I started from all cond-mat papers first posted in 2018–2024 in four categorie
 
 Judged by everything except "does the strongest model get it wrong", the pipeline's output is good.
 
-- **Volume.** [N] problems from [M] papers over [period], each with a physical statement and a reference answer, at the cost per paper given in section 8.
-- **Demanding.** Working blind and without code, frontier models typically spend [tens of minutes; range] on a problem, and on [K] problems an agent ran out of its token budget before giving an answer. These are not lookup questions: a solver has to build the physical model itself and carry a derivation through several non-trivial steps.
+- **Volume.** 194 problems from 48 papers, each with a physical statement and a reference answer, at the cost per paper given in section 8.
+- **Demanding.** Working blind and without code, frontier models typically spend tens of minutes (up to 40 minutes) on a problem, and on 12 problems an agent with Opus 5.5 model ran out of its token budget before giving an answer. These are not lookup questions: a solver has to build the physical model itself and carry a derivation through several non-trivial steps.
 - **Deterministic.** Every statement goes through an ambiguity check. One agent proposes alternative readings; another tests whether any of them changes the answer; readings that do are closed, unless they are expert defaults. Every reference value comes from an independent bench, usually computed by two routes, and is compared with the paper, with blind arbitration when the two disagree. Every solver error is recorded, even one that does not reproduce.
-- **Varied.** The sources span [fields, e.g. non-equilibrium statistical mechanics, strongly correlated electrons, disordered systems, quantum quenches and entanglement, frustrated magnets, vortex dynamics in superconducting films, population dynamics, gauge field theory].
-- **Research-level and meaningful.** Each problem builds on the machinery of a recent paper and asks for a quantity the paper does not state. It is neither a textbook exercise under a new name nor a puzzle built on wording.
+- **Research-level and meaningful.** Each problem builds on the machinery of a recent paper and asks for a meaningful quantity the paper does not state. It is neither a textbook exercise under a new name nor a puzzle built on wording.
 
 Problems like these are useful even when models solve them: as long, machine-checkable reasoning chains for training with verifiable rewards; for comparing models by the time and tokens they need to reach a correct answer; and, with intermediate quantities taken from the bench, as step-by-step checkpoints. Much of the credit for their correctness goes to the models that write the benches. The same machinery produced the side result in section 7.
 
@@ -88,7 +87,7 @@ So for the purpose I started with, benchmark items that frontier models reliably
 
 ## 6. Side result: errors in the source papers
 
-To build reference answers, the pipeline re-derived each paper's claims one by one and checked the important ones against an independent calculation, a bench, usually computed by two independent routes. Over [N] papers that went through this stage, [21/N] ended up with at least one confirmed entry in the error register. Typos that do not affect results were not recorded.
+To build reference answers, the pipeline re-derived each paper's claims one by one and checked the important ones against an independent calculation, a bench, usually computed by two independent routes. Over 40 papers that went through this stage, 22 ended up with at least one confirmed entry in the error register. Typos that do not affect results were not recorded.
 
 | Confirmation | Entries | Papers (by strongest confirmation) |
 |---|---|---|
@@ -109,9 +108,10 @@ Most of them are not typos. Of the 70 confirmed entries:
 | Internal inconsistency, e.g. a formula taken from an earlier version left commented out in the LaTeX source | 4 |
 | Minor | 2 |
 
-[M] of these papers are published in peer-reviewed journals. Entries per paper range from 1 to 10, with a median of 3.
+All 22 of these papers are published in peer-reviewed journals including PRX and PRB. Entries per paper range from 1 to 10, with a median of 3.
+(it should be noted: a significant portion of what I have logged as errors are, in fact, inaccuracies rather than errors that would seriously affect the content of the article — though they are quite substantial inaccuracies, and almost certainly unintentional on the part of the authors)
 
-**Caveats.** All checks were done by LLM agents. A bench is an independent calculation, but it is written by a model of the same class, not by a human. I verified [K] findings by hand. The papers were selected for analytic content and read claim by claim, so a high rate is expected. And I do not know the precision of the reconciliation stage: only one flagged claim is recorded as refuted on checking, and refutations were not tracked systematically. No papers are named here, because most authors have not been contacted.
+**Caveats.** All checks were done by LLM agents. A bench is an independent calculation, but it is written by a model of the same class, not by a human. I verified 8 findings by hand. The papers were selected for analytic content and read claim by claim, so a high rate is expected. And I do not know the precision of the reconciliation stage: only one flagged claim is recorded as refuted on checking, and refutations were not tracked systematically. No papers are named here, because most authors have not been contacted.
 
 **For comparison.** A recent LLM audit of 2,500 ML conference papers flagged at least one objective error in 99.2% of them, and the papers' authors confirmed 83% of the flags they reviewed (arXiv:2512.05925). On the other hand, on the SPOT benchmark of errors serious enough to prompt an erratum or retraction, no 2025 model exceeded 21% recall (arXiv:2505.11855). The difference here is that most confirmations come from an independent calculation, not from a second model reading the same text.
 
@@ -153,7 +153,7 @@ Field-level descriptions only; the problems themselves are not published.
 | 2 | Strongly correlated electrons | delivered to a client | GPT 6 Sol, reproducibly, with tools |
 | 3 | One-dimensional spin chains, conformal field theory | delivered to a client | GPT 6 Sol, reproducibly, with tools |
 | 4 | Friedel oscillations in a non-Fermi liquid (Hatsugai–Kohmoto model) | unpublished | GPT 6 Sol (October, with tools); GPT 6 Astra solves; solved by GPT 6 Sol in December |
-| 5 | α² dynamo in a thin spherical shell over a conducting core | unpublished | GPT-5.6 and Fable 5.1; GPT 6 solves |
+| 5 | α² dynamo in a thin spherical shell over a conducting core | unpublished | GPT-5.6 and Fable 5.1; GPT 6 Astra solves |
 
 ## References
 
