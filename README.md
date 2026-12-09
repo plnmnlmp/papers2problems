@@ -135,11 +135,13 @@ The cost structure was more instructive than the totals. Close to half of the mo
 
 ## 9. What is in this repository
 
-- [`instructions/abstract_screening.md`](instructions/abstract_screening.md): the two-pass screening of arXiv abstracts.
-- [`instructions/…`]: [the final pipeline instructions, after cleanup].
-- [`notes/…`]: [design notes and history, human-only].
+- [`instructions/`](instructions/): the agent-facing instructions — the screening of arXiv abstracts and the final version of the pipeline — with a README on how they fit together.
+- [`scripts/`](scripts/): selection of papers from the arXiv metadata, download of LaTeX sources; [`scripts/agents/`](scripts/agents/): definitions and launchers of the blind roles.
+- [`results/generated_examples/`](results/generated_examples/): 25 randomly chosen problems produced by the pipeline.
 
-Not included: the problems themselves (some belong to a client, the rest are unpublished), the source papers, and the per-paper error register.
+Not included: the problems that defeated models (some belong to a client, the rest are unpublished), the source papers, and the per-paper error register.
+
+
 
 ## Appendix A. The problems that defeated models, briefly
 
@@ -161,7 +163,7 @@ Field-level descriptions only; the problems themselves are not published.
 
 ## About
 
-A. Yu. Gufan, former theoretical physicist (condensed matter). [LinkedIn link]
+A. Yu. Gufan, former theoretical physicist (condensed matter) [LinkedIn link](https://www.linkedin.com/in/alexander-gufan-181a611/).
 
 Written in December 2026. Model names refer to the versions available at the time of each run.
 All views and work described here are my own.
