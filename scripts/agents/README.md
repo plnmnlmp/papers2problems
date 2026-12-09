@@ -87,7 +87,7 @@ According to the transcripts of all three runs, including the recorded bodies of
 
 Transcripts of the probes: sessions `7db8e315-4a89-4d8a-bd3d-87a2a72f90b9`, `647fd406-3778-47a1-8345-827fec573a87`, `5e98f34a-2e2f-4924-b5d1-5ec0092472eb`.
 
-**Status:** the method is verified by the probe. It has not yet been added to the pipeline instruction (`docs/PIPELINE_v2.md` §5).
+**Status:** the method is verified by the probe. It was later added to the pipeline instruction ([`PIPELINE_v4.md`](../../instructions/pipeline/PIPELINE_v4.md) §5, item 10).
 
 # Roles on OpenAI models (Codex)
 
@@ -106,13 +106,13 @@ The header of such a role file has `runner: codex`. `run_blind.py` sees this fie
 | field | value |
 |---|---|
 | `runner` | `codex` |
-| `model` | Codex model name: `gpt-6-sol` (`sol_model`) or `gpt-6.2-astra` (`spec_model`, `arbiter_model`); must match `docs/PIPELINE_v4.md` §8 |
+| `model` | Codex model name: `gpt-6-sol` (`sol_model`) or `gpt-6.2-astra` (`spec_model`, `arbiter_model`); must match [`PIPELINE_v4.md`](../../instructions/pipeline/PIPELINE_v4.md) §8 |
 | `effort` | `model_reasoning_effort`, currently `max`; an effort given on the command line overrides it |
 | `sandbox` | `workspace-write`: the role writes (and, if code is allowed to it, runs code) only in its own folder |
 
 These roles have no `tools` field: Codex has its own tool set. The role text from the file reaches the model as developer instructions (`-c developer_instructions=…`). The wrapper checks that it arrived.
 
-**Solvers without code** (`docs/PIPELINE_v4.md`, principle 11; since 2026-12-06). Graded solver runs go without code:
+**Solvers without code** ([`PIPELINE_v4.md`](../../instructions/pipeline/PIPELINE_v4.md), principle 11; since 2026-12-06). Graded solver runs go without code:
 
 - `blind-sonnet` (Sonnet 5.5) — tools `Read, Write` only; the ban rests on the tools;
 - `blind-gpt-sol` — the command tool of Codex cannot be switched off, so the ban rests on the role text and on the check after the run: `post_codex.py` (this folder) reads all tool calls in the session rollout and passes only reading the input files, listing the folder and writing `out.md`. Everything else goes to `nocode_violations` (an interpreter, a script, a computation in a command or in the JavaScript of an `exec` call, another file) or to `nocode_review` (manual review). A run with a confirmed violation is void: `void: code`, rerun with a new instance (§5 item 12);
@@ -168,7 +168,7 @@ A bare model is run, without role text; the default effort is `xhigh`. The model
 
 The third channel comes from the websocket trace (`RUST_LOG=tungstenite::protocol=trace`). **This trace contains the authorization header with the account token.** The script therefore reads it through a pipe and never writes it to disk: tungstenite lines and anything resembling a token are dropped, and only the counter `trace_lines_dropped` remains. This trace must not be enabled bypassing the script.
 
-**Summary fields for the check under `docs/PIPELINE_v4.md` §5 item 12:**
+**Summary fields for the check under [`PIPELINE_v4.md`](../../instructions/pipeline/PIPELINE_v4.md) §5 item 12:**
 - `commands` — all tool calls, including the texts of scripts written through a patch;
 - `paths_outside_folder` — absolute paths from the commands that lie outside the folder;
 - `parent_paths` — paths through `..`;

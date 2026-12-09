@@ -1,6 +1,6 @@
 # Instructions
 
-Agent-facing instructions of **papers2problems**, as they stood at the end of the project (December 2026). They are a record of what was run, **not a maintained tool**: they name the models, command-line tools and usage limits of that time, and several stages were never run end to end. Why the pipeline looks the way it does is explained in the main [README](../README.md) and in [`notes/`](../notes/).
+Agent-facing instructions of **papers2problems**, as they stood at the end of the project (December 2026). They are a record of what was run, **not a maintained tool**: they name the models, command-line tools and usage limits of that time, and several stages were never run end to end. Why the pipeline looks the way it does is explained in the main [README](../README.md).
 
 All instructions are written for an **orchestrator**: a Claude Code session on Opus 5.5. The orchestrator does part of the work itself and launches subagents: non-blind ones that read the paper, and **blind roles** on Claude and OpenAI models that see only their own inputs.
 
