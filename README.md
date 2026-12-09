@@ -142,19 +142,6 @@ The cost structure was more instructive than the totals. Close to half of the mo
 Not included: the problems that defeated models (some belong to a client, the rest are unpublished), the source papers, and the per-paper error register.
 
 
-
-## Appendix A. The problems that defeated models, briefly
-
-Field-level descriptions only; the problems themselves are not published.
-
-| | Field | Status | Failed by (my own runs) |
-|---|---|---|---|
-| 1 | Lattice statistical mechanics | delivered to a client | GPT-5.6 (2 of 2), GPT 6 Sol; GPT 6 Astra solves |
-| 2 | Strongly correlated electrons | delivered to a client | GPT 6 Sol, reproducibly, with tools |
-| 3 | One-dimensional spin chains, conformal field theory | delivered to a client | GPT 6 Sol, reproducibly, with tools |
-| 4 | Friedel oscillations in a non-Fermi liquid (Hatsugai–Kohmoto model) | unpublished | GPT 6 Sol (October, with tools); GPT 6 Astra solves; solved by GPT 6 Sol in December |
-| 5 | α² dynamo in a thin spherical shell over a conducting core | unpublished | GPT-5.6 and Fable 5.1; GPT 6 Astra solves |
-
 ## References
 
 - CritPt: research-level physics benchmark. arXiv:[2509.26574](https://arxiv.org/abs/2509.26574).
